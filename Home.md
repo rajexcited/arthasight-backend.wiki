@@ -1,1 +1,2 @@
-Welcome to the personal-finance-backend-aws wiki!
+Welcome to My finance journal project!
+
