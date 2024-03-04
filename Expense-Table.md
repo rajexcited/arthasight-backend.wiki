@@ -31,7 +31,7 @@
 * sort Key: SK with following patterns,
     * pattern1: xpnsDt#${mmddyyyy}
     * pattern2: item#$itemSequenceNumber
-* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId, receiptIds}.
+* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId, receipts[{ receiptId, type}]}.
 
 the expense item details json schema is follows the same structure as expense Details
 
@@ -41,3 +41,6 @@ the expense item details json schema is follows the same structure as expense De
      PK - userId#$userId, SK - xpnsId#$expenseId
      only key attributes included in this index.
 
+### Receipts
+
+the receipt image or pdf are uploaded to s3. the keyName of receipt file will be considered as id and file extension as type for receipt. each receipt is stored under userId key to group properly.
