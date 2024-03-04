@@ -43,4 +43,4 @@ the expense item details json schema is follows the same structure as expense De
 
 ### Receipts
 
-the receipt image or pdf are uploaded to s3. the keyName of receipt file will be considered as id and file extension as type for receipt. each receipt is stored under userId key to group properly.
+the receipt image or pdf are uploaded to s3. the keyName of receipt file will be considered as id and file extension as type for receipt. each receipt is stored under key combinations of userId and year to group properly.
