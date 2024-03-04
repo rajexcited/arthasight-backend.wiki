@@ -7,7 +7,7 @@
     PK - pymtAccId#$paymentAccountId. example, pymtAccId#123
 * **createOrUpdateDetailsById**: 
 
-    The details will be retrieved are _id, accNo, shortName, accName, accTypeId, tags, institutionName, status_ by payment Account Id. 
+    create or update details _id, accNo, shortName, accName, accTypeId, tags, institutionName, status_ by payment Account Id. 
     PK - pymtAccId#$paymentAccountId. example, pymtAccId#123
 
 * **getPaymentAccountsByUserIdAndPageNo**: 
