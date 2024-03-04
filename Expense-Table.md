@@ -6,9 +6,19 @@
     The details will be retrieved are _id, billName, amount, paymentAccountId, description, expenseDate, tags, verifiedTimestamp, categoryId_ by expenseId. 
     PK - xpnsId#$expenseId, SK - xpnsDt#$mmddyyyy. example, xpnsId#123
 
+* **CreateOrUpdateDetailsByExpenseId**: 
+
+    create or update expense details _id, billName, amount, paymentAccountId, description, expenseDate, tags, verifiedTimestamp, categoryId_ by expenseId. 
+    PK - xpnsId#$expenseId, SK - xpnsDt#$mmddyyyy. example, xpnsId#123
+
 * **getExpenseItemsByExpenseId**: 
 
     get list of expenseItem details by expense Id. each expenseItem is stored in separate row using PK and SK.
+    PK - xpnsId#$expenseId, SK - item#$itemSequenceNumber. example, xpnsId#123 and item#1
+
+* **CreateOrUpdateExpenseItemByExpenseId**: 
+
+    create or update expenseItem details by expense Id. each expenseItem is stored in separate row using PK and SK.
     PK - xpnsId#$expenseId, SK - item#$itemSequenceNumber. example, xpnsId#123 and item#1
 
 * **getExpensesByUserIdAndPageNo**: 
