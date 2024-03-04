@@ -3,19 +3,30 @@
 ## Access patterns
 * **getDetailsByExpenseId**: 
 
-    The details will be retrieved are __ by expenseId. key can be xpnsId#<expenseId>. ex, xpnsId#123
+    The details will be retrieved are _id, billName, amount, paymentAccountId, description, expenseDate, tags, verifiedTimestamp, categoryId_ by expenseId. 
+    PK - xpnsId#<expenseId>, SK - xpnsDt#<mmddyyyy>. example, xpnsId#123
 
 * **getExpenseItemsByExpenseId**: 
 
-    get list of expenseItem details by expense Id.
+    get list of expenseItem details by expense Id. each expenseItem is stored in separate row using PK and SK.
+    PK - xpnsId#<expenseId>, SK - item#<itemSequenceNumber>. example, xpnsId#123 and item#1
 
 * **getExpensesByUserIdAndPageNo**: 
 
-    retrieves list of expenses by userId and pageNo sorted by purchaseDate. 
+    retrieves list of expenses by userId and pageNo sorted by expenseDate. $${\color{red}how to utilize pagination? TBD}$$
+    PK - userId#<userId>, SK - xpnsId#<expenseId>
 
 ## Attributes
 * partition Key: PK with pattern xpnsId#<expenseId>
-* sort Key: SK with pattern purchaseDate#<ddmmyyyy>
-* nonKey Attributes: details (json with props {firstName, lastName, userName, emailId}
+* sort Key: SK with following patterns,
+  ** pattern1: xpnsDt#<ddmmyyyy>
+  ** pattern2: item#<itemSequenceNumber>
+* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId}.
 
-## Indexes: None
+the expense item details json schema is follows the same structure as expense Details
+
+## Indexes: 
+* ** userIdExpenseIdIndex**: GSI type. 
+     PK - userId#<userId>, SK - xpnsId#<expenseId>
+     only key attributes included in this index.
+
