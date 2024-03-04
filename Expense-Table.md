@@ -4,23 +4,23 @@
 * **getDetailsByExpenseId**: 
 
     The details will be retrieved are _id, billName, amount, paymentAccountId, description, expenseDate, tags, verifiedTimestamp, categoryId_ by expenseId. 
-    PK - xpnsId#{expenseId}, SK - xpnsDt#{mmddyyyy}. example, xpnsId#123
+    PK - xpnsId#$expenseId, SK - xpnsDt#$mmddyyyy. example, xpnsId#123
 
 * **getExpenseItemsByExpenseId**: 
 
     get list of expenseItem details by expense Id. each expenseItem is stored in separate row using PK and SK.
-    PK - xpnsId#{expenseId}, SK - item#{itemSequenceNumber}. example, xpnsId#123 and item#1
+    PK - xpnsId#$expenseId, SK - item#$itemSequenceNumber. example, xpnsId#123 and item#1
 
 * **getExpensesByUserIdAndPageNo**: 
 
     retrieves list of expenses by userId and pageNo sorted by expenseDate. $$\color{red} How \space to \space utilize \space Pagination? \space TBD$$ 
-    PK - userId#{userId}, SK - xpnsId#{expenseId}
+    PK - userId#$userId, SK - xpnsId#$expenseId
 
 ## Attributes
-* partition Key: PK with pattern xpnsId#{expenseId}
+* partition Key: PK with pattern xpnsId#$expenseId
 * sort Key: SK with following patterns,
-    * pattern1: xpnsDt#{mmddyyyy}
-    * pattern2: item#{itemSequenceNumber}
+    * pattern1: xpnsDt#${mmddyyyy}
+    * pattern2: item#$itemSequenceNumber
 * nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId}.
 
 the expense item details json schema is follows the same structure as expense Details
@@ -28,6 +28,6 @@ the expense item details json schema is follows the same structure as expense De
 ## Indexes: 
 * **userIdExpenseIdIndex**: GSI type. 
 
-     PK - userId#{userId}, SK - xpnsId#{expenseId}
+     PK - userId#$userId, SK - xpnsId#$expenseId
      only key attributes included in this index.
 
