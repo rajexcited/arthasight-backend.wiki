@@ -28,3 +28,7 @@ status is used for reference to belongsTo param. when config is deleted, we will
      PK - userId#$userId#belongsTo#$belongsTo, SK - cfgId#$configId
      only key attributes included in this index.
 
+
+### what are the types of config we will keep?
+
+    we will related the config with belongsTo attribute. the values for belongsTo are `expenseCategory, paymentAccountType, currencyProfile`. 
