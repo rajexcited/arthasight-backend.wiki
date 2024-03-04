@@ -27,4 +27,4 @@ status is used for reference to expense. when account is deleted, we will delete
      PK - userId#$userId, SK - pymtAccId#$paymentAccountId
      only key attributes included in this index.
 
-### By default cash payment account is created for user when signs up.
+`By default cash payment account is created for user when signs up.`
