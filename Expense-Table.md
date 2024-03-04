@@ -13,7 +13,7 @@
 
 * **getExpensesByUserIdAndPageNo**: 
 
-    retrieves list of expenses by userId and pageNo sorted by expenseDate. $${\color{red}how to utilize pagination? TBD}$$
+    retrieves list of expenses by userId and pageNo sorted by expenseDate. $$\color{red} How \space to \space utilize \space Pagination? \space TBD$$ 
     PK - userId#<userId>, SK - xpnsId#<expenseId>
 
 ## Attributes
