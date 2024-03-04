@@ -1,0 +1,29 @@
+# Payment Account Table
+
+## Access patterns
+* **getDetailsById**: 
+
+    The details will be retrieved are _id, accNo, shortName, accName, accTypeId, tags, institutionName, status_ by payment Account Id. 
+    PK - pymtAccId#$paymentAccountId. example, pymtAccId#123
+* **createOrUpdateDetailsById**: 
+
+    The details will be retrieved are _id, accNo, shortName, accName, accTypeId, tags, institutionName, status_ by payment Account Id. 
+    PK - pymtAccId#$paymentAccountId. example, pymtAccId#123
+
+* **getPaymentAccountsByUserIdAndPageNo**: 
+
+    retrieves list of payment accounts by userId and pageNo. 
+    PK - userId#$userId, SK - pymtAccId#$paymentAccountId
+
+## Attributes
+* partition Key: PK with pattern pymtAccId#$paymentAccountId
+* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, paymentAccountId, accNo, shortName, accName, accTypeId, tags, institutionName, status}.
+
+status is used for reference to expense. when account is deleted, we will delete most of details and will keep only referencing details used for expense.
+
+## Indexes: 
+* **userIdPymtAccIdIndex**: GSI type. 
+
+     PK - userId#$userId, SK - pymtAccId#$paymentAccountId
+     only key attributes included in this index.
+
