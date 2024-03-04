@@ -1,4 +1,4 @@
-[Wiki Home](https://github.com/rajexcited/personal-finance-backend-aws/wiki)
+# [Wiki Home](https://github.com/rajexcited/personal-finance-backend-aws/wiki)
 
 # DynamoDB Design
 
