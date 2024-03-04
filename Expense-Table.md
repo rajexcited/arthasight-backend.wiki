@@ -21,7 +21,7 @@
 * sort Key: SK with following patterns,
     * pattern1: xpnsDt#${mmddyyyy}
     * pattern2: item#$itemSequenceNumber
-* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId}.
+* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId, receiptIds}.
 
 the expense item details json schema is follows the same structure as expense Details
 
