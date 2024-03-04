@@ -19,14 +19,15 @@
 ## Attributes
 * partition Key: PK with pattern xpnsId#{expenseId}
 * sort Key: SK with following patterns,
-  ** pattern1: xpnsDt#{mmddyyyy}
-  ** pattern2: item#{itemSequenceNumber}
+    * pattern1: xpnsDt#{mmddyyyy}
+    * pattern2: item#{itemSequenceNumber}
 * nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate, billName, amount, paymentAccountId, description, tags, verifiedTimestamp, expenseCategoryId}.
 
 the expense item details json schema is follows the same structure as expense Details
 
 ## Indexes: 
-* ** userIdExpenseIdIndex**: GSI type. 
+* **userIdExpenseIdIndex**: GSI type. 
+
      PK - userId#{userId}, SK - xpnsId#{expenseId}
      only key attributes included in this index.
 
