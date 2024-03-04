@@ -31,4 +31,4 @@ status is used for reference to belongsTo param. when config is deleted, we will
 
 ### what are the types of config we will keep?
 
-    we will related the config with belongsTo attribute. the values for belongsTo are `expenseCategory, paymentAccountType, currencyProfile`. 
+  we will related the config with belongsTo attribute. the values for belongsTo are `expenseCategory, paymentAccountType, currencyProfile`. 
