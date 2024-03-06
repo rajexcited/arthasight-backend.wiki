@@ -22,7 +22,7 @@
 
 status is used for reference to belongsTo param. when config is deleted, we will update status with delete but keep all the details to be referenced.
 
-### Design Table
+#### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/config/design/config_table.png)
 
 ## Indexes: 
@@ -31,6 +31,7 @@ status is used for reference to belongsTo param. when config is deleted, we will
      PK - userId#$userId#belongsTo#$belongsTo, SK - cfgId#$configId
      only key attributes included in this index.
 
+#### GSI Design
 ![GSI design](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/config/design/GSI_userIdBelongsToIndex.png)
 
 ### what are the types of config we will keep?
