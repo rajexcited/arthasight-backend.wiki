@@ -21,7 +21,7 @@
 
 status is used for reference to expense. when account is deleted, we will delete most of details and will keep only referencing details used for expense.
 
-### Table Design
+#### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/design/paymentAccount_table.png)
 
 ## Indexes: 
@@ -30,6 +30,7 @@ status is used for reference to expense. when account is deleted, we will delete
      PK - userId#$userId, SK - pymtAccId#$paymentAccountId
      only key attributes included in this index.
 
+#### GSI Design
 ![GSI design](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/design/GSI_userIdPymtAccIdIndex.png)
 
 `By default cash payment account is created for user when signs up.`
