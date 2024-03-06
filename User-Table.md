@@ -10,4 +10,10 @@
 * sort key: not required 
 * nonKey Attributes: details (json with props {firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}
 
+## Design
+![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/user/design/user_table.png)
+
 ## Indexes: None
+
+## Example Data
+![User Table Sample Data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/user/example_data/user_table.png)
