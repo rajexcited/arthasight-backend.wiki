@@ -33,3 +33,10 @@ status is used for reference to expense. when account is deleted, we will delete
 ![GSI design](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/design/GSI_userIdPymtAccIdIndex.png)
 
 `By default cash payment account is created for user when signs up.`
+
+## Example Data
+#### Table Sample Data
+![Table Sample Data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/example_data/paymentAccount_table.png)
+
+#### GSI Sample Data
+![GSI Sample Data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/example_data/GSI_userIdPymtAccIdIndex.png)
