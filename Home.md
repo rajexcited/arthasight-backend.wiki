@@ -1,2 +1,9 @@
 Welcome to My finance journal project!
 
+# DynamoDB Design
+
+* [User Table](https://github.com/rajexcited/personal-finance-backend-aws/wiki/User-Table)
+* [Expense Table](https://github.com/rajexcited/personal-finance-backend-aws/wiki/Expense-Table)
+* [Payment Account Table](https://github.com/rajexcited/personal-finance-backend-aws/wiki/Payment-Account-Table)
+* [Config Table](https://github.com/rajexcited/personal-finance-backend-aws/wiki/Config-Table)
+
