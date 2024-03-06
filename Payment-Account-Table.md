@@ -24,7 +24,7 @@ status is used for reference to expense. when account is deleted, we will delete
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/design/paymentAccount_table.png)
 
-## Indexes: 
+## GSI: 
 * **userIdPymtAccIdIndex**: GSI type. 
 
      PK - userId#$userId, SK - pymtAccId#$paymentAccountId
