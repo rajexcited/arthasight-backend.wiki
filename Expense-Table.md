@@ -49,3 +49,11 @@ the expense item details json schema is follows the same structure as expense De
 ### Receipts
 
 the receipt image or pdf are uploaded to s3. the keyName of receipt file will be considered as id and file extension as type for receipt. each receipt is stored under key combinations of userId and year to group properly.
+
+## Example Data
+#### Table Sample Data
+![Sample Table data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/expense/example_data/expense_table.png)
+
+#### GSI Sample Data
+![GSI Sample Data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/expense/example_data/GSI_userIdExpenseIdIndex.png)
+
