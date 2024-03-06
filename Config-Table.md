@@ -25,7 +25,7 @@ status is used for reference to belongsTo param. when config is deleted, we will
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/config/design/config_table.png)
 
-## Indexes: 
+## GSI: 
 * **userIdBelongsToIndex**: GSI type. 
 
      PK - userId#$userId#belongsTo#$belongsTo, SK - cfgId#$configId
