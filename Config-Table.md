@@ -36,3 +36,10 @@ status is used for reference to belongsTo param. when config is deleted, we will
 ### what are the types of config we will keep?
 
   we will related the config with belongsTo attribute. the values for belongsTo are `expenseCategory, paymentAccountType, currencyProfile`. 
+
+## Example Data
+#### Table Sample Data
+![Table Sample Data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/config/example_data/config_table.png)
+
+#### GSI Sample Data
+![GSI Sample Data](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/config/example_data/GSI_userIdBelongsToIndex.png)
