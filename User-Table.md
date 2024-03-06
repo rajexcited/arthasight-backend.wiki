@@ -13,7 +13,7 @@
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/user/design/user_table.png)
 
-## Indexes: None
+## GSI: None
 
 ## Example Data
 #### Table Sample Data
