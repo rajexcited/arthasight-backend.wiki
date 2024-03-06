@@ -38,7 +38,7 @@ the expense item details json schema is follows the same structure as expense De
 #### Table Design
 ![Table Design](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/expense/design/expense_table.png)
 
-## Indexes: 
+## GSI: 
 * **userIdExpenseIdIndex**: GSI type. 
 
      PK - userId#$userId, SK - xpnsId#$expenseId
