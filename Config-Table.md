@@ -4,32 +4,32 @@
 * **getDetailsById**: 
 
     The details will be retrieved are _id, name, value, belongsTo, description, status_ by config Id. 
-    partitionKey: PK - cfgId#$configId. example, cfgId#123
+    > partitionKey: PK - cfgId#$configId. example, cfgId#123 
 
 * **createOrUpdateDetailsById**: 
 
     create or update config details by config Id. 
-    partitionKey: PK - cfgId#$configId. example, cfgId#123
+    > partitionKey: PK - cfgId#$configId. example, cfgId#123  
 
 * **getConfigByUserIdAndBelongsTo**: 
 
     retrieves list of configs by userId and belongsTo. 
-    partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo, 
-    sortKey: PK - cfgId#$configId
+    > partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo  
+    > sortKey: PK - cfgId#$configId
 
 * **getConfigByUserIdAndBelongsToAndStatus**: 
 
     retrieves list of configs querying by userId, belongsTo and status. 
-    partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo, 
-    sortKey: PK - cfgId#$configId
-    nonKey Attr: STATUS
+    > partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo  
+    > sortKey: PK - cfgId#$configId  
+    > nonKey Attr: STATUS  
 
 
 ## Attributes
-* partition Key: PK with pattern cfgId#$configId
-* nonKey Attributes: UB_GSI_KEY, STATUS, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, configId, name, value, belongsTo, description, status}.
+* **partition Key:** PK with pattern cfgId#$configId
+* **nonKey Attributes:** UB_GSI_KEY, STATUS, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, configId, name, value, belongsTo, description, status}.
 
-status is used for reference to belongsTo param. when config is deleted, we will update status with delete but keep all the details to be referenced.
+`status` is used for reference to `belongsTo` param. when config is deleted, we will update `status` to `deleted` but keep all the details to be referenced.
 
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/config/design/config_table.png)
