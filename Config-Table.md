@@ -3,7 +3,7 @@
 ## Access patterns
 * **getDetailsById**: 
 
-    The details will be retrieved are _id, name, value, belongsTo, description, status_ by config Id. 
+    retrieving the details are _id, name, value, belongsTo, description, status_ by config Id. 
     > partitionKey: PK - cfgId#$configId. example, cfgId#123 
 
 * **createOrUpdateDetailsById**: 
@@ -26,8 +26,8 @@
 
 
 ## Attributes
-* **partition Key:** PK with pattern cfgId#$configId
-* **nonKey Attributes:** UB_GSI_KEY, STATUS, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, configId, name, value, belongsTo, description, status}.
+* **partition Key:** `PK` with pattern cfgId#$configId
+* **nonKey Attributes:** `UB_GSI_KEY`, `STATUS`, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, configId, name, value, belongsTo, description, status}.
 
 `status` is used for reference to `belongsTo` param. when config is deleted, we will update `status` to `deleted` but keep all the details to be referenced.
 
@@ -36,11 +36,11 @@
 
 
 ## GSI: 
-* **userIdBelongsToIndex**: GSI type. 
+* **userIdBelongsToIndex**: GSI type
 
-     partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo
-     sortKey: PK - cfgId#$configId
-     add nonKey attribute STATUS included in this index.
+  * **partitionKey:** `UB_GSI_KEY` - userId#$userId#belongsTo#$belongsTo
+  * **sortKey:** `PK` - cfgId#$configId
+  * add nonKey attribute `STATUS` included in this index.
 
 
 #### GSI Design
