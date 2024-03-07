@@ -13,11 +13,11 @@
 * **getPaymentAccountsByUserIdAndPageNo**: 
 
     retrieves list of payment accounts by userId and pageNo. 
-    PK - userId#$userId, SK - pymtAccId#$paymentAccountId
+    PK/UP_GSI_PK - userId#$userId, SK - pymtAccId#$paymentAccountId
 
 ## Attributes
 * partition Key: PK with pattern pymtAccId#$paymentAccountId
-* nonKey Attributes: userId, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, paymentAccountId, accNo, shortName, accName, accTypeId, tags, institutionName, status}.
+* nonKey Attributes: UP_GSI_PK, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, paymentAccountId, accNo, shortName, accName, accTypeId, tags, institutionName, status}.
 
 status is used for reference to expense. when account is deleted, we will delete most of details and will keep only referencing details used for expense.
 
@@ -27,7 +27,7 @@ status is used for reference to expense. when account is deleted, we will delete
 ## GSI: 
 * **userIdPymtAccIdIndex**: GSI type. 
 
-     PK - userId#$userId, SK - pymtAccId#$paymentAccountId
+     PK / UP_GSI_PK - userId#$userId, SK - pymtAccId#$paymentAccountId
      only key attributes included in this index.
 
 #### GSI Design
