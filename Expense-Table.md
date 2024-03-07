@@ -41,7 +41,7 @@ the expense item details json schema is follows the same structure as expense De
 ## GSI: 
 * **userIdExpenseIdIndex**: GSI type. 
 
-     PK - userId#$userId, SK - xpnsId#$expenseId
+     PK / UE_GSI_PK - userId#$userId, SK - xpnsId#$expenseId
      only key attributes included in this index.
 
 #### GSI Design
