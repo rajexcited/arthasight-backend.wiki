@@ -3,17 +3,21 @@
 ## Access patterns
 * **getDetailsByUserId**: 
 
-    The details will be retrieved are _firstName, lastName, emailId_ by userId. PK can be userId#$userId. ex, userId#123
+    retieving the details are _firstName, lastName, emailId_ by userId. 
+    > partitionKey: PK with pattern userId#$userId. ex, userId#123
+
 
 ## Attributes
-* partition Key: PK with pattern userId#$userId
-* sort key: not required 
-* nonKey Attributes: details (json with props {firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}
+* **partition Key:** `PK` with pattern userId#$userId
+* **sort key:** not required 
+* **nonKey Attributes:** details (json with props {firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}
 
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/user/design/user_table.png)
 
+
 ## GSI: None
+
 
 ## Example Data
 #### Table Sample Data
