@@ -46,7 +46,7 @@ User able to get details by user id. The `accessToken` in header needs to be aut
 User able to update details by user id. The `accessToken` in header needs to be authenticated, if authorized, updates user's details. The `userId` in path param is temporary until proper solution is found. 
 
  * **url:** /user/details/`{userId}`.  
- * **method type:** POST 
+ * **method type:** PUT 
  * **request body:** JSON format `{password: string, newPassword: string, firstName: string, lastName: string}`
  * **success response:** The Http status code is 204. because it doesn't have any response text.
  * **error responses:** following possibilities
