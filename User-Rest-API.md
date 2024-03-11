@@ -42,7 +42,7 @@ User able to get details by user id. The `accessToken` in header needs to be aut
      2. incorrect format/pattern: `userId`
    * _unauthorize error_: if `accessToken` is not valid
 
-### Updates User details 
+### Update User details 
 User able to update details by user id. The `accessToken` in header needs to be authenticated, if authorized, updates user's details. The `userId` in path param is temporary until proper solution is found. 
 
  * **url:** /user/details/`{userId}`.  
