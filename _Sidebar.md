@@ -7,3 +7,6 @@
 * [Payment Account Table](https://github.com/rajexcited/personal-finance-backend-aws/wiki/Payment-Account-Table)
 * [Config Table](https://github.com/rajexcited/personal-finance-backend-aws/wiki/Config-Table)
 
+# Rest Api
+
+* [User Api](https://github.com/rajexcited/personal-finance-backend-aws/wiki/User-Rest-API)
