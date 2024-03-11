@@ -7,7 +7,7 @@ User able to login by request json. The response of api gives back `accessToken`
  * **url:** /user/login 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string}`
- * **success response:** JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
    * _validation errors_: 
      1. required fields: checks all fields 
@@ -22,12 +22,38 @@ During signup process, system will create user and configure for default values.
  * **url:** /user/signup 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string, firstName: string, lastName: string}`
- * **success response:** JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **success response:** The Http status code is 201. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
    * _validation errors_: 
      1. required fields: checks for all fields
      2. incorrect format/pattern: checks all fields
      3. already exists: checks if `emailId` has already been registered 
+
+### Retrieve User details 
+User able to get details by user id. The `accessToken` in header needs to be authenticated, if authorized, provides user details. The `userId` in path param is temporary until proper solution is found. 
+
+ * **url:** /user/details/`{userId}`.  
+ * **method type:** GET 
+ * **request body:** N/A
+ * **success response:** The Http status code is 200. JSON format `{emailId: string, firstName: number, lastName: string}`. 
+ * **error responses:** following possibilities
+   * _validation errors_: 
+     1. required fields: `userId`
+     2. incorrect format/pattern: `userId`
+   * _unauthorize error_: if `accessToken` is not valid
+
+### Updates User details 
+User able to update details by user id. The `accessToken` in header needs to be authenticated, if authorized, updates user's details. The `userId` in path param is temporary until proper solution is found. 
+
+ * **url:** /user/details/`{userId}`.  
+ * **method type:** POST 
+ * **request body:** JSON format `{password: string, newPassword: string, firstName: string, lastName: string}`
+ * **success response:** The Http status code is 204. because it doesn't have any response text.
+ * **error responses:** following possibilities
+   * _validation errors_: 
+     1. required fields: `userId`; if `password` exists, `newPassowrd` must be given, otherwise optional. all other fields are optional.
+     2. incorrect format/pattern: `userId` and all given fields in request body
+   * _unauthorize error_: if `accessToken` is not valid
 
 
 ## API Errors 
@@ -44,4 +70,7 @@ The Http status code is 401. with response text - "unauthorized user" without gi
 
 #### Locked Error
 The Http status code is 423. without any response text.
+
+#### Unknown Error
+The Http status code is 500. when system doesn't recognize the error.
 
