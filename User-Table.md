@@ -3,7 +3,7 @@
 ## Access patterns
 * **getDetailsByUserId**: 
 
-    retieving the details are _firstName, lastName, emailId_ by userId. 
+    retrieving the details are _firstName, lastName, emailId_ by userId. 
     > partitionKey: PK with pattern userId#$userId. ex, userId#123
 
 
