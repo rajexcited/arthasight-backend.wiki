@@ -7,7 +7,7 @@ User able to login by request json. The response of api gives back `accessToken`
  * **url:** /user/login 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string}`
- * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number, userId: string}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
    * _validation errors_: 
      1. required fields: checks all fields 
@@ -22,7 +22,7 @@ During signup process, system will create user and configure for default values.
  * **url:** /user/signup 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string, firstName: string, lastName: string}`
- * **success response:** The Http status code is 201. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **success response:** The Http status code is 201. JSON format `{accessToken: string, expiresIn: number, userId: string}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
    * _validation errors_: 
      1. required fields: checks for all fields
