@@ -1,4 +1,6 @@
-## Listing of Rest API with access pattern
+
+
+## Rest API with access pattern
 
 ### User login 
 User able to login by request json. The response of api gives back `accessToken` through which any other rest calls are authorized for the user. the `accessToken` will be valid for specified time limit(in seconds) 
