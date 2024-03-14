@@ -3,20 +3,27 @@
 ## Access patterns
 * **getDetailsByUserId**: 
 
-    retrieving the details are _firstName, lastName, emailId_ by userId. 
+    retrieving the details are _firstName, lastName, emailId_ by `userId`. 
     > partitionKey: PK with pattern userId#$userId. ex, userId#123
 
+* **getUserByEmailId**: 
+
+    retrieving the user by `emailId`. 
+    > partitionKey: PK/E_GSI_PK with pattern emailId#$emailId. ex, emailId#user.email@abc.com
 
 ## Attributes
 * **partition Key:** `PK` with pattern userId#$userId
 * **sort key:** not required 
-* **nonKey Attributes:** details (json with props {firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}
+* **nonKey Attributes:** E_GSI_PK, details (json with props {id, firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}
 
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/user/design/user_table.png)
 
 
-## GSI: None
+## GSI: 
+* **EmailIdIndex:** GSI Type
+
+PK / E_GSI_PK - emailId#$emailId only key attributes included in this index.
 
 
 ## Example Data
