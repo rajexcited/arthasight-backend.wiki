@@ -7,8 +7,9 @@ User able to login by request json. The response of api gives back `accessToken`
  * **url:** /user/login 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string}`
- * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number, userId: string}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
+   * _api gateway errors_: UserLoginModel is configured to validate request body by apigateway
    * _validation errors_: 
      1. required fields: checks all fields 
      2. incorrect format/pattern: checks all fields 
@@ -22,37 +23,36 @@ During signup process, system will create user and configure for default values.
  * **url:** /user/signup 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string, firstName: string, lastName: string}`
- * **success response:** The Http status code is 201. JSON format `{accessToken: string, expiresIn: number, userId: string}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **success response:** The Http status code is 201. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
+   * _api gateway errors_: UserLoginModel is configured to validate request body by apigateway
    * _validation errors_: 
      1. required fields: checks for all fields
      2. incorrect format/pattern: checks all fields
      3. already exists: checks if `emailId` has already been registered 
 
 ### Retrieve User details 
-User able to get details by user id. The `accessToken` in header needs to be authenticated, if authorized, provides user details. The `userId` in path param is temporary until proper solution is found. 
+User able to get details by user id. The `accessToken` in header needs to be authenticated, if authorized, provides user details. 
 
- * **url:** /user/details/`{userId}`.  
+ * **url:** /user/details  
  * **method type:** GET 
- * **request body:** N/A
+ * **request body:** None
  * **success response:** The Http status code is 200. JSON format `{emailId: string, firstName: number, lastName: string}`. 
  * **error responses:** following possibilities
    * _validation errors_: 
-     1. required fields: `userId`
-     2. incorrect format/pattern: `userId`
+     1. required fields: `userId`, if authorized, userId will be retrieved through accessToken header
    * _unauthorize error_: if `accessToken` is not valid
 
 ### Update User details 
-User able to update details by user id. The `accessToken` in header needs to be authenticated, if authorized, updates user's details. The `userId` in path param is temporary until proper solution is found. 
+User able to update details by user id. The `accessToken` in header needs to be authenticated, if authorized, updates user's details. this api supports either password update or name update.
 
- * **url:** /user/details/`{userId}`.  
+ * **url:** /user/details  
  * **method type:** PUT 
  * **request body:** JSON format `{password: string, newPassword: string, firstName: string, lastName: string}`
  * **success response:** The Http status code is 204. because it doesn't have any response text.
  * **error responses:** following possibilities
    * _validation errors_: 
-     1. required fields: `userId`; if `password` exists, `newPassowrd` must be given, otherwise optional. all other fields are optional.
-     2. incorrect format/pattern: `userId` and all given fields in request body
+     1. required fields: `userId`; if `password` exists, `newPassowrd` must be given, otherwise optional. if password is not in request, check for firstName and lastName fields.
    * _unauthorize error_: if `accessToken` is not valid
 
 
