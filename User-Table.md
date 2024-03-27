@@ -4,7 +4,12 @@
 * **getDetailsByUserId**: 
 
     retrieving the details are _firstName, lastName, emailId_ by `userId`. 
-    > partitionKey: PK with pattern userId#$userId. ex, userId#123
+    > partitionKey: PK with pattern userId#$userId#details. ex, userId#123#details
+
+* **getTokenDetailsByUserId**: 
+
+    retrieving the token details by `userId`. also this is TTL enabled.
+    > partitionKey: PK with pattern userId#$userId#token. ex, userId#123#token
 
 * **getUserByEmailId**: 
 
@@ -14,7 +19,7 @@
 ## Attributes
 * **partition Key:** `PK` with pattern userId#$userId
 * **sort key:** not required 
-* **nonKey Attributes:** E_GSI_PK, details (json with props {id, firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}
+* **nonKey Attributes:** E_GSI_PK, details (json with props {id, firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}}, tokenExpiresAt, ExpiresAt (TTL to remove item timely manner)
 
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/user/design/user_table.png)
