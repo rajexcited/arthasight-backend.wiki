@@ -1,9 +1,9 @@
-# Config Table
+# Config Type Table
 
 ## Access patterns
 * **getDetailsById**: 
 
-    retrieving the details are _id, name, value, belongsTo, description, status_ by config Id. 
+    retrieving the config details are _id, name, value, belongsTo, description, status_ by config Id. 
     > partitionKey: PK - cfgId#$configId. example, cfgId#123 
 
 * **createOrUpdateDetailsById**: 
@@ -11,18 +11,16 @@
     create or update config details by config Id. 
     > partitionKey: PK - cfgId#$configId. example, cfgId#123  
 
-* **getConfigByUserIdAndBelongsTo**: 
+* **getDetailsByUserIdAndBelongsTo**: 
 
-    retrieves list of configs by userId and belongsTo. 
+    retrieves list of config details by userId and belongsTo. 
     > partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo  
-    > sortKey: PK - cfgId#$configId
 
-* **getConfigByUserIdAndBelongsToAndStatus**: 
+* **getDetailsByUserIdAndBelongsToAndStatus**: 
 
-    retrieves list of configs querying by userId, belongsTo and status. 
+    retrieves list of details querying by userId, belongsTo and status. 
     > partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo  
-    > sortKey: PK - cfgId#$configId  
-    > nonKey Attr: STATUS  
+    > sortKey: STATUS - $status  
 
 
 ## Attributes
@@ -39,8 +37,7 @@
 * **userIdBelongsToIndex**: GSI type
 
   * **partitionKey:** `UB_GSI_KEY` - userId#$userId#belongsTo#$belongsTo
-  * **sortKey:** `PK` - cfgId#$configId
-  * add nonKey attribute `STATUS` included in this index.
+  * **sortKey:** `STATUS` - $status
 
 
 #### GSI Design
