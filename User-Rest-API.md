@@ -7,6 +7,7 @@ User able to login by request json. The response of api gives back `accessToken`
  * **url:** /user/login 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string}`
+ * **secure type:** public (not protected) api. 
  * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
    * _api gateway errors_: UserLoginModel is configured to validate request body by apigateway
@@ -23,6 +24,7 @@ During signup process, system will create user and configure for default values.
  * **url:** /user/signup 
  * **method type:** POST 
  * **request body:** JSON format `{emailId: string, password: string, firstName: string, lastName: string}`
+ * **secure type:** public (not protected) api
  * **success response:** The Http status code is 201. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
  * **error responses:** following possibilities
    * _api gateway errors_: UserLoginModel is configured to validate request body by apigateway
@@ -31,12 +33,34 @@ During signup process, system will create user and configure for default values.
      2. incorrect format/pattern: checks all fields
      3. already exists: checks if `emailId` has already been registered 
 
+### User logout 
+User able to logout. if authorized, it will give sucess empty response. 
+
+ * **url:** /user/logout 
+ * **method type:** POST 
+ * **request body:** None
+ * **secure type:** protected api, requires valid accessToken in header. 
+ * **success response:** The Http status code is 204, because it doesn't have any response text
+ * **error responses:** following possibilities
+   * _unauthorize error_: if `accessToken` is not valid  
+
+### User renew token 
+User able to refresh accessToken to extend time to access apis. The response of api gives back `accessToken` through which any other rest calls are authorized for the user. the `accessToken` will be valid for specified time limit(in seconds) 
+ * **url:** /user/refresh 
+ * **method type:** POST 
+ * **request body:** None
+ * **secure type:** protected api. 
+ * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
+ * **error responses:** following possibilities
+   * _unauthorize error_: if `emailId` and `password` combination not matching with any registered app user
+
 ### Retrieve User details 
 User able to get details by user id. The `accessToken` in header needs to be authenticated, if authorized, provides user details. 
 
  * **url:** /user/details  
  * **method type:** GET 
  * **request body:** None
+ * **secure type:** protected api, requires valid accessToken in header. 
  * **success response:** The Http status code is 200. JSON format `{emailId: string, firstName: number, lastName: string}`. 
  * **error responses:** following possibilities
    * _validation errors_: 
@@ -49,6 +73,7 @@ User able to update details by user id. The `accessToken` in header needs to be 
  * **url:** /user/details  
  * **method type:** PUT 
  * **request body:** JSON format `{password: string, newPassword: string, firstName: string, lastName: string}`
+ * **secure type:** protected api, requires valid accessToken in header. 
  * **success response:** The Http status code is 204. because it doesn't have any response text.
  * **error responses:** following possibilities
    * _validation errors_: 
