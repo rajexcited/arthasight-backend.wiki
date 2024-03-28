@@ -10,3 +10,4 @@
 # Rest Api
 
 * [User Api](https://github.com/rajexcited/personal-finance-backend-aws/wiki/User-Rest-API)
+* [Config Type Api](https://github.com/rajexcited/personal-finance-backend-aws/wiki/Config-Type-Rest-Api)
