@@ -4,7 +4,7 @@
 ### Retrieve List of Config Type details 
 get config type details list querying by userId, belongsTo and status. The `accessToken` in header needs to be authenticated, if authorized, provides user id. `belongsTo` can be refer as category of configDetails, e.g. payment account type, etc.
 
- * **url:** /config/types/belongsto/{belongsTo}  
+ * **url:** /config/types/belongs-to/{belongsTo}  
  * **method type:** GET 
  * **query params:** status=multiple values are are allowed. enable, disabled, deleted  
  * **request body:** None
@@ -19,7 +19,7 @@ get config type details list querying by userId, belongsTo and status. The `acce
 ### Create/ Update Config Type details 
 create new or update config type details by userId, and belongsTo. The `accessToken` in header needs to be authenticated, if authorized, provides user id. `belongsTo` can be refer as category of configDetails, e.g. payment account type, etc. if `configId` existing, do update otherwise create.  
 
- * **url:** /config/types/belongsto/{belongsTo}  
+ * **url:** /config/types/belongs-to/{belongsTo}  
  * **method type:** POST  
  * **query params:** None  
  * **request body:** JSON format `{name: string, value: string, description: string, status: string, color: string, icon: string, id: string}`
@@ -35,7 +35,7 @@ create new or update config type details by userId, and belongsTo. The `accessTo
 Update status of config type details by userId, and configId. The `accessToken` in header needs to be authenticated, if authorized, provides user id.  
 
  * **url:** /config/types/id/{id}/status/{status}  
- * **method type:** PUT  
+ * **method type:** POST  
  * **query params:** None  
  * **request body:** None
  * **secure type:** protected api, requires valid accessToken in header. 
