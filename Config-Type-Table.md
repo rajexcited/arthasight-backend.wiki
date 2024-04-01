@@ -20,12 +20,12 @@
 
     retrieves list of details querying by userId, belongsTo and status. 
     > partitionKey: UB_GSI_KEY - userId#$userId#belongsTo#$belongsTo  
-    > sortKey: STATUS - $status  
+    > sortKey: UB_GSI_SK - status#$status  
 
 
 ## Attributes
 * **partition Key:** `PK` with pattern cfgId#$configId
-* **nonKey Attributes:** `UB_GSI_KEY`, `STATUS`, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, configId, name, value, belongsTo, description, status}.
+* **nonKey Attributes:** `UB_GSI_KEY`, `UB_GSI_SK`, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, id, name, value, belongsTo, description, status}.
 
 `status` is used for reference to `belongsTo` param. when config is deleted, we will update `status` to `deleted` but keep all the details to be referenced.
 
@@ -37,7 +37,7 @@
 * **userIdBelongsToIndex**: GSI type
 
   * **partitionKey:** `UB_GSI_KEY` - userId#$userId#belongsTo#$belongsTo
-  * **sortKey:** `STATUS` - $status
+  * **sortKey:** `UB_GSI_SK` - status#$status
 
 
 #### GSI Design
