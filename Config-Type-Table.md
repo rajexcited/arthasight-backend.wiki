@@ -24,7 +24,13 @@
 
 
 ## Attributes
-* **partition Key:** `PK` with pattern cfgId#$configId
+|Attribute|Type|Schema|Description|
+|--------|----|------|------------|
+|PK|partitionKey|"cfgId#${configId}"|to get details by configId|
+|UB_GSI_PK|GSI partitionKey|userId#${userId}#belongsTo#${belongsTo}|get details by userId and belongsTo|
+|UB_GSI_SK|GSI sortKey|status#${status}|to filter details by status. 3 allowable statuses for config type are `enable`, `disable`, `deleted`|
+|details|nonKey attribute|json|`{auditDetails {createdOn, updatedOn, createdBy, updatedBy}, id, name, value, belongsTo, description, status, color, tags {string array} }`|
+
 * **nonKey Attributes:** `UB_GSI_KEY`, `UB_GSI_SK`, details (json with props {auditDetails {createdOn, updatedOn, createdBy, updatedBy}, id, name, value, belongsTo, description, status}.
 
 `status` is used for reference to `belongsTo` param. when config is deleted, we will update `status` to `deleted` but keep all the details to be referenced.
