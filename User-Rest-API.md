@@ -1,9 +1,24 @@
 # Rest API with access pattern
 
 1. [POST: /user/login](#post-userlogin)
+    * [Responses](#responses)
+      |Code|description|
+      |--|--|
+      |200|Success with json content|
+      |400|Validation Errors with json content|
+      |401|Unauthorized|
+      |500|Unknown Error|
+1. [POST: /user/signup](#post-usersignup)
+    * [Responses](#responses)
+      |Code|description|
+      |--|--|
+      |200|Success with json content|
+      |400|Validation Errors with json content|
+      |401|Unauthorized|
+      |500|Unknown Error|
+
 
 ***
-
 ## POST: /user/login  
 api call to login to system.
 ### Body
@@ -19,6 +34,53 @@ unprotected / public - no auth is required
 ### Responses
 #### 200 - Success
 When user login is successful. 
+```
+Schema
+ {
+   "accessToken": <signed bearer token>,
+   "expiresIn": <number of seconds till token is valid>
+ }
+```
+#### 400 - Validation Errors
+```
+Schema
+ {
+   "message":  <validation error message>
+   "path": <fieldName for which validation error occur. if apigateway validation fails, path is not populated>
+ }
+```
+Examples, 
+* required fields are missing
+* pattern of value is not correct. unexpected value.
+#### 401 - Unauthorized
+If user is not permitted to access this api
+Examples,
+* emailId through which user is trying to login, is not found in system/DB
+#### 500 - Unknown
+if unexpected error occurs. 
+Examples,
+* request gets timeout.
+* unable to catch the error / unexpected error
+* `TBD` _locked error_: if user gets unauthorized error multiple times for specific time limit, lock error will be generated regardless request. try to block session to avoid any resource utilization on server.
+
+## POST: /user/signup  
+api call to register new user to system.
+### Body
+```
+Schema
+ {
+   "firstName": string;
+   "lastName": string;
+   "emailId": string;
+   "password": string;
+   "countryCode": string;
+ }
+```
+### Authentication
+unprotected / public - no auth is required
+### Responses
+#### 200 - Success
+When user registration is successful. 
 ```
 Schema
  {
