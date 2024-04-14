@@ -3,28 +3,33 @@
 ## Access patterns
 * **getDetailsByUserId**: 
 
-    retrieving the details are _firstName, lastName, emailId_ by `userId`. 
-    > partitionKey: PK with pattern userId#$userId#details. ex, userId#123#details
+    retrieving the user details by `userId`. 
+    > partitionKey: PK with pattern userId#$userId#details. ex, userId#123-abc#details
 
 * **getTokenDetailsByUserId**: 
 
-    retrieving the token details by `userId`. also this is TTL enabled.
-    > partitionKey: PK with pattern userId#$userId#token. ex, userId#123#token
+    retrieving the token details by `userId`.  
+    > partitionKey: PK with pattern userId#$userId#token. ex, userId#123-abc#token
 
-* **getUserByEmailId**: 
+* **getUserIdByEmailId**: 
 
-    retrieving the user by `emailId`. 
-    > partitionKey: PK/E_GSI_PK with pattern emailId#$emailId. ex, emailId#user.email@abc.com
+    retrieving the user by `emailId`.  
+    > partitionKey: E_GSI_PK with pattern emailId#$emailId. ex, emailId#user.email@abc.com
 
 * **createUser**: 
 
-    create user details record with PK, E_GSI_PK, details attributes. making sure that PK and E_GSI_PK are unique in table. details json does not include tokenExpiresAt, iat.
-    > partitionKey: PK with pattern userId#$userId#details, E_GSI_PK with pattern emailId#$emailId
+    create user details record with `PK`, `E_GSI_PK`, `details` attributes. making sure that `PK` and `E_GSI_PK` are unique in table. details json does not include `tokenExpiresAt, iat`.
+    > partitionKey: PK with pattern userId#$userId#details. ex, userId#123-abc#details
+
+* **updateUserById**: 
+
+    update user `details` attribute, record found by `PK`. details json does not include `tokenExpiresAt, iat`.
+    > partitionKey: PK with pattern userId#$userId#details  
 
 * **addAuthToken**: 
 
-    create user auth token details record with PK, details and ExpiresAt attributes. details json includes only tokenExpiresAt, iat.
-    > partitionKey: PK with pattern userId#$userId#token
+    create user auth token details record with `PK`, `details` and `ExpiresAt` attributes. details json includes only `tokenExpiresAt, iat`. ExpiresAt is ttl attribute.
+    > partitionKey: PK with pattern userId#$userId#token. ex, userId#123-abc#token
 
 
 ## Attributes  
@@ -39,7 +44,6 @@
 
 ## GSI: 
 * **EmailIdIndex:** this GSI uses projection type for keys only
-
 
 
 #### Table Design
