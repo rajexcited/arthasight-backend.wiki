@@ -1,21 +1,52 @@
+# Rest API with access pattern
 
+1. [POST: /user/login](#post-userlogin)
 
-## Rest API with access pattern
+***
 
-### User login 
-User able to login by request json. The response of api gives back `accessToken` through which any other rest calls are authorized for the user. the `accessToken` will be valid for specified time limit(in seconds) 
- * **url:** /user/login 
- * **method type:** POST 
- * **request body:** JSON format `{emailId: string, password: string}`
- * **secure type:** public (not protected) api. 
- * **success response:** The Http status code is 200. JSON format `{accessToken: string, expiresIn: number}`. `expiresIn` represents "number of seconds remaining for `accessToken` to be expired".
- * **error responses:** following possibilities
-   * _api gateway errors_: UserLoginModel is configured to validate request body by apigateway
-   * _validation errors_: 
-     1. required fields: checks all fields 
-     2. incorrect format/pattern: checks all fields 
-   * _unauthorize error_: if `emailId` and `password` combination not matching with any registered app user
-   * _locked error_: if user gets unauthorized error multiple times for specific time limit, lock error will be generated regardless request. try to block session to avoid any resource utilization on server.
+## POST: /user/login  
+api call to login to system.
+### Body
+```
+Schema
+ {
+   "emailId": string;
+   "password": string;
+ }
+```
+### Authentication
+unprotected / public - no auth is required
+### Responses
+#### 200 - Success
+When user login is successful. 
+```
+Schema
+ {
+   "accessToken": <signed bearer token>,
+   "expiresIn": <number of seconds till token is valid>
+ }
+```
+#### 400 - Validation Errors
+```
+Schema
+ {
+   "message":  <validation error message>
+   "path": <fieldName for which validation error occur. if apigateway validation fails, path is not populated>
+ }
+```
+Examples, 
+* required fields are missing
+* pattern of value is not correct. unexpected value.
+#### 401 - Unauthorized
+If user is not permitted to access this api
+Examples,
+* emailId through which user is trying to login, is not found in system/DB
+#### 500 - Unknown
+if unexpected error occurs. 
+Examples,
+* request gets timeout.
+* unable to catch the error / unexpected error
+* `TBD` _locked error_: if user gets unauthorized error multiple times for specific time limit, lock error will be generated regardless request. try to block session to avoid any resource utilization on server.
 
 ### User signup 
 User able to signup by request json. The response of api gives back `accessToken` through which any other rest calls are authorized for the user similar to login api. The `accessToken` will be valid for specified time limit(in seconds). 
@@ -99,3 +130,7 @@ The Http status code is 423. without any response text.
 #### Unknown Error
 The Http status code is 500. when system doesn't recognize the error.
 
+
+***
+
+***
