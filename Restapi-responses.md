@@ -12,6 +12,7 @@
  |423|Account Locked|
  |500|Unknown Error|
 
+`TBD` - error response if content type does not match
 
 ### Details on response
 #### 200 - Success
