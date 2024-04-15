@@ -9,6 +9,7 @@
  |400|Validation Errors with json content|
  |403|Forbidden|
  |401|Unauthorized|
+ |423|Account Locked|
  |500|Unknown Error|
 
 
@@ -46,10 +47,12 @@ If user is not permitted to access this api
 Examples,
 * emailId through which user is trying to login, is not found in system/DB
 * user is trying to access resource which does not belong to ownself. cross user access
+#### 423 - Locked Error
+Examples,
+* `TBD` _locked error_: if user gets unauthorized error multiple times for specific time limit, lock error will be generated regardless request. try to block session to avoid any resource utilization on server.
 #### 500 - Unknown
 if unexpected error occurs. 
 Examples,
 * request gets timeout.
 * unable to catch the error
 * unexpected error
-* `TBD` _locked error_: if user gets unauthorized error multiple times for specific time limit, lock error will be generated regardless request. try to block session to avoid any resource utilization on server.
