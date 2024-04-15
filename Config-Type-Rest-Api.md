@@ -1,9 +1,9 @@
 # Rest API with access pattern  
 
-1. [GET: /config/types/belongs-to/${belongsTo}](#get-configtypesbelongsto)
-2. [POST: /config/types/belongs-to/${belongsTo}](#post-configtypesbelongsto)
-3. [DELETE: /config/types/belongs-to/${belongsTo}/id/${configId}](#get-configtypesbelongsto)
-4. [POST: /config/types/belongs-to/${belongsTo}/id/${configId}/status/${status}](#get-configtypesbelongsto)
+1. [GET: /config/types/belongs-to/${belongsTo}](#get-configtypesbelongs-tobelongsto)
+2. [POST: /config/types/belongs-to/${belongsTo}](#post-configtypesbelongs-tobelongsto)
+3. [DELETE: /config/types/belongs-to/${belongsTo}/id/${configId}](#delete-configtypesbelongs-tobelongstoidconfigid)
+4. [POST: /config/types/belongs-to/${belongsTo}/id/${configId}/status/${status}](#post-configtypesbelongs-tobelongstoidconfigidstatusstatus)
 
 ***
 ## Path Parameters
