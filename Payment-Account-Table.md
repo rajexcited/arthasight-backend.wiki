@@ -9,7 +9,7 @@
 
 * **createPymtAcc**:  
 
-    create payment account record with `PK`, `UP_GSI_PK`, `details` attributes.  
+    create payment account record with `PK`, `UP_GSI_PK`, `UP_GSI_SK`, `details` attributes. making sure UP_GSI_SK is unique under UP_GSI_PK partition.  
 
 * **updateByPymtAccId**:  
 
@@ -18,22 +18,22 @@
 * **getListByUserIdAndStatus**:  
 
     retrieves list of enabled/deleted payment accounts by userId.  
-    > partitionKey: UP_GSI_PK with pattern userId#$userId. example, userId#123-abc
-    > sortKey: UP_GSI_SK with pattern status#$status. example, status#enable, status#deleted  
+    > partitionKey: UP_GSI_PK with pattern userId#$userId#status#$status. example, userId#123-abc#status#enable
+    > sortKey: UP_GSI_SK with pattern shortname#$shortname. example, shortname#acc_one  
 
 
 ## Attributes
 |Attribute|Type|Schema|Description|
 |--------|----|------|------------|
-|PK|partitionKey|"pymtAccId#${paymentAccountId}"|to get details by payment account Id|
-|UP_GSI_PK|GSI partitionKey|userId#${userId}|get list by userId|
-|UP_GSI_SK|GSI sortKey|status#${status}|to filter list by status. 2 allowable statuses are `enable`, `deleted`|
+|PK|partitionKey|pymtAccId#${paymentAccountId}|to get details by payment account Id|
+|UP_GSI_PK|GSI partitionKey|userId#${userId}status#${status}|get list by userId and status. 2 allowable statuses are `enable`, `deleted`|
+|UP_GSI_SK|GSI sortKey|shortname#${shortname}|to filter list by shortname. shortname mustbe unique|
 |details|nonKey attribute|json|`{auditDetails {createdOn, updatedOn, createdBy, updatedBy}, paymentAccountId, accNo, shortName, accName, accTypeId, tags {string array}, institutionName, status }`|
 > there is no sort key for table  
 > status is used for reference to expense. when account is deleted, we will delete most of details and will keep only referencing details used for expense.
 
 ## GSI: 
-* **userIdStatusIndex**: this GSI projects all attributes. so we can avoid multiple calls to get 1 detail record GSI type.  
+* **userIdStatusShortNameIndex**: this GSI projects all attributes. so we can avoid multiple calls to get 1 detail record GSI type.  
 
 
 #### Table Design
