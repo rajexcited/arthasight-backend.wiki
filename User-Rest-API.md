@@ -114,7 +114,6 @@ Schema
    lastName: string;
  }
 ```
-#### 400 - Validations
 #### 403 - Forbidden
 #### 500 - Unknown
 
