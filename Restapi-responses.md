@@ -7,6 +7,7 @@
  |200|Success with json content|
  |204|Success without any content|
  |400|Validation Errors with json content|
+ |404|Not Found|
  |403|Forbidden|
  |401|Unauthorized|
  |423|Account Locked|
@@ -43,6 +44,11 @@ Examples,
 * access token expired
 * access token is invalid
 * user is not allowed to access the api resource
+#### 404 - Not Found  
+If api resource / path is not found.  
+Examples,
+* api resource is not available
+* api resource is not configured
 #### 401 - Unauthorized
 If user is not permitted to access this api
 Examples,
