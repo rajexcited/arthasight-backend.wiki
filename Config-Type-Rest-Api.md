@@ -165,6 +165,9 @@ Examples,
 Examples,
  * user is not permitted to update config of another account
 #### 403 - Forbidden
+#### 404 - Not Found
+Examples,
+`tbd` * config id is not found for given request uri
 #### 500 - Unknown
 
 ## POST: /config/types/belongs-to/${belongsTo}/id/${configId}/status/${status}  
@@ -208,7 +211,6 @@ Schema
 #### 400 - Validation Errors
 Examples,
  * cannot update status for currency profile if not admin.
- * `TBD` config id not found
 #### 401 - Unauthorized
 Examples,
  * user is not permitted to update config of another account
@@ -216,4 +218,7 @@ Examples,
 Examples,
  * cannot enable for currency profile if not admin.
  * cannot disable currency profile.
+#### 404 - Not Found
+Examples,
+`tbd` * config id is not found for given request uri
 #### 500 - Unknown
