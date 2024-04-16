@@ -32,14 +32,12 @@
 > there is no sort key for table  
 > status is used for reference to expense. when account is deleted, we will delete most of details and will keep only referencing details used for expense.
 
+## GSI: 
+* **userIdStatusIndex**: this GSI projects all attributes. so we can avoid multiple calls to get 1 detail record GSI type.  
+
+
 #### Table Design
 ![Design Table](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/design/paymentAccount_table.png)
-
-## GSI: 
-* **userIdPymtAccIdIndex**: GSI type. 
-
-     PK / UP_GSI_PK - userId#$userId, SK - pymtAccId#$paymentAccountId
-     only key attributes included in this index.
 
 #### GSI Design
 ![GSI design](https://github.com/rajexcited/personal-finance-backend-aws/blob/docs/dynamodb/images/paymentAccount/design/GSI_userIdPymtAccIdIndex.png)
