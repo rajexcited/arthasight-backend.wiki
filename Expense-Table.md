@@ -3,25 +3,25 @@
 ## Access patterns
 * **getDetailsByExpenseId**: 
 
-    The details will be retrieved are _id, billName, amount, paymentAccountId, description, expenseDate, tags, verifiedTimestamp, categoryId_ by expenseId. 
-    PK - xpnsId#$expenseId, SK - xpnsDt#$mmddyyyy. example, xpnsId#123
+    retrieving expense details by `expenseId`.  
+    > partitionKey:  PK with pattern expenseId#$expenseId#details. example expenseId#x123#details  
+* **createDetails**: 
 
-* **CreateOrUpdateDetailsByExpenseId**: 
+    create expense details record with `PK`, `details` attributes.  
+* **updateDetailsByExpenseId**: 
 
-    create or update expense details _id, billName, amount, paymentAccountId, description, expenseDate, tags, verifiedTimestamp, categoryId_ by expenseId. 
-    PK - xpnsId#$expenseId, SK - xpnsDt#$mmddyyyy. example, xpnsId#123
-
+    update expense details record by updating `details` attributes. using `PK` to retrieve record
+    > partitionKey: PK with pattern expenseId#$expenseId#details. example expenseId#x123#details  
 * **getExpenseItemsByExpenseId**: 
 
-    get list of expenseItem details by expense Id. each expenseItem is stored in separate row using PK and SK.
-    PK - xpnsId#$expenseId, SK - item#$itemSequenceNumber. example, xpnsId#123 and item#1
-
+    get list of expense Item details by `expense Id`. all expenseItems are stored in `details` attribute.
+    > partitionKey: PK with pattern expenseId#$expenseId#items. example expenseId#x123#details  
 * **CreateOrUpdateExpenseItemByExpenseId**: 
 
-    create or update expenseItem details by expense Id. each expenseItem is stored in separate row using PK and SK.
-    PK - xpnsId#$expenseId, SK - item#$itemSequenceNumber. example, xpnsId#123 and item#1
+    create or update list of expenseItem details by expense Id. all expenseItems are stored in `details` attribute.
+    > partitionKey: PK with pattern expenseId#$expenseId#items. example expenseId#x123#details  
 
-* **getExpensesByUserIdAndPageNo**: 
+* **getListByUserIdAndPageNo**: 
 
     retrieves list of expenses by userId and pageNo sorted by expenseDate. $$\color{red} How \space to \space utilize \space Pagination? \space TBD$$ 
     PK - userId#$userId, SK - xpnsId#$expenseId
