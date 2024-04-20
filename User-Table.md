@@ -36,8 +36,9 @@
 
 |Attribute|Type|Schema|Description|
 |--------|----|------|------------|
-|PK|partitionKey|"userId#$userId"|to get details by userId|
-|E_GSI_PK|GSI partitionKey|"emailId#$emailId"|get detail by emailId|
+|PK|partitionKey|userId#$userId$details|to get user details by userId|
+|PK|partitionKey|userId#$userId$token|to get token details by userId|
+|E_GSI_PK|GSI partitionKey|emailId#$emailId|get detail by emailId|
 |details|-|json|`{id, firstName, lastName, userName, emailId, auditDetails {createdOn, updatedOn, createdBy, updatedBy}, tokenExpiresAt, iat}`|
 |ExpiresAt|ttl|number|used for jwt bearer token authentication|
 > there is no **sort key** 
