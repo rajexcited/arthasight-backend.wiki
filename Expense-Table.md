@@ -7,10 +7,10 @@
     > partitionKey:  PK with pattern expenseId#$expenseId#details. example expenseId#x123#details  
 * **createDetails**: 
 
-    create expense details record with `PK`, `details`, `UD_GSI_PK`, `UD_GSI_SK`, `UD_GSI_UPDATE` attributes.  
+    create expense details record with `PK`, `details`, `UD_GSI_PK`, `UD_GSI_SK`, `UD_GSI_ATTR1` attributes.  
 * **updateDetailsByExpenseId**: 
 
-    update expense details record by updating `details`, `UD_GSI_UPDATE` attributes. using `PK` to retrieve record. update `UD_GSI_SK` if required.
+    update expense details record by updating `details`, `UD_GSI_ATTR1` attributes. using `PK` to retrieve record. update `UD_GSI_SK` if required.
     > partitionKey: PK with pattern expenseId#$expenseId#details. example expenseId#x123#details  
 * **updateStatusByExpenseId**: 
 
@@ -31,9 +31,9 @@
     > sortKey: UD_GSI_SK with pattern purchaseDate#yyyy-mm-dd. example, purchaseDate#2024-04-20  
 * **getListByUserIdAndMonthYearOfUpdateDate**: 
 
-    retrieves list of expenses by `userId`, `month` and `year` sorted by `updateDate`.  
+    retrieves list of expenses by `userId`, `month` and `year` sorted by `updatedOn`.  
     > partitionKey: UD_GSI_PK with pattern userId#$userId#status#$status. example, userId#123-abc#status#enable  
-    > non sortKey: UD_GSI_UPDATE with pattern updateDate#yyyy-mm-dd. example, updateDate#2024-04-20  
+    > non Key Attribute: UD_GSI_UPDATE with pattern updatedOn#yyyy-mm-dd. example, updatedOn#2024-04-20  
 * **deleteExpenseByExpenseId**: 
 
     delete expense details by `expense Id` by update `ExpiresAt`, `UD_GSI_PK` attributes. `ExpiresAt` is ttl attribute  
@@ -42,6 +42,11 @@
 
     delete list of expenseItem details by `expense Id`. update `ExpiresAt` attribute. `ExpiresAt` is ttl attribute.
     > partitionKey: PK with pattern expenseId#$expenseId#items. example expenseId#x123#details  
+* **getCountListByUserIdAndMonthYearOfUpdateDate**: 
+
+    retrieves count list of expenses by `userId`, `month` and `year` sorted by `updatedOn`.  
+    > partitionKey: UD_GSI_PK with pattern userId#$userId#status#enable#count. example, userId#123-abc#status#enable#count  
+    > sortKey: UD_GSI_SK with pattern updatedOn#yyyy-mm-dd. example, updatedOn#2024-04-20  
 
 
 ## Attributes
@@ -51,7 +56,7 @@
 |PK|partitionKey|PK with pattern expenseId#${expenseId}#items|to get item detail list by expenseId|
 |UD_GSI_PK|GSI partitionKey|userId#${userId}#status#${status}|to get list of expense details by userId and status. 2 allowable statuses are `enable`, `deleted`|
 |UD_GSI_SK|GSI sortKey|purchaseDate#${yyyy-mm-dd}|to filter list by purchase date. can be used with between operator|
-|UD_GSI_UPDATE|GSI sortKey|updateDate#${yyyy-mm-dd}|to filter list by update date. can be used with between operator|
+|UD_GSI_UPDATE|GSI sortKey|updatedOn#${yyyy-mm-dd}|to filter list by update date. can be used with between operator|
 |details|nonKey attribute|json|`{auditDetails {createdOn, updatedOn, createdBy, updatedBy}, expenseId, purchasedDate(yyyy-mm-dd), billName, amount, paymentAccountId, description, verifiedTimestamp, expenseCategoryId, receipts[{ receiptId, type}]}, tags [{string}], status, [{expenseItems{seq/id, billname, amount, expenseCategoryId, description } }] }`|
 |ExpiresAt|ttl|number|t oschedule deletion of expenses|
 > there is no sort key for table  
