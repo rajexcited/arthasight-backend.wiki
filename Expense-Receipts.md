@@ -1,22 +1,20 @@
-## Expense Receipts
-
-### storage
+## storage
 * the receipt files are uploaded to s3.   
 * each receipt gets uuid while uploading.
 
-### supported file types
+## supported file types
   * jpg, jpeg image  
   * png image  
   * pdf file  
 
-### s3 key format:  
+## s3 key format:  
 * **draft/ temp path:**
   > $userId/temp/$receiptId  
 
 * **final path:**
   > $userId/$expenseId/$receiptId  
 
-### lifecycle:  
+## lifecycle:  
 * **draft/temp path:**
   > 1 day, then delete  
 
